@@ -1,0 +1,24 @@
+{%- comment -%}
+  Shopify GEO: conditional Dawn price badges.
+
+  Do not install this file as a standalone snippet.
+  In your theme's existing snippets/price.liquid, replace the entire
+  {%- if show_badges -%} ... {%- endif -%} badge block with the code below.
+  This patch reuses the available, compare_at_price, and price variables
+  already defined by Dawn's snippets/price.liquid.
+
+  Guide: https://geo.wedia.cc/shopify-dawn-hidden-sold-out-ai-fix
+{%- endcomment -%}
+{%- if show_badges -%}
+  {%- if compare_at_price > price and available -%}
+    <span class="badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
+      {{ 'products.product.on_sale' | t }}
+    </span>
+  {%- endif -%}
+
+  {%- if available == false -%}
+    <span class="badge price__badge-sold-out color-{{ settings.sold_out_badge_color_scheme }}">
+      {{ 'products.product.sold_out' | t }}
+    </span>
+  {%- endif -%}
+{%- endif -%}

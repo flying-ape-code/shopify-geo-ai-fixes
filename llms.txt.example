@@ -1,0 +1,43 @@
+<!--
+  Example /llms.txt for a Shopify store.
+
+  1. Replace every bracketed placeholder and every your-store.com URL.
+  2. Remove this entire comment block before publishing.
+  3. Check https://your-store.com/llms.txt first.
+     Shopify serves /llms.txt by default (mirroring /agents.md). Most stores
+     can keep that managed file.
+
+  Hosting options:
+  - Native Shopify template (recommended for custom content):
+    Save the cleaned content as templates/llms.txt.liquid.
+    This replaces the content of /llms.txt only.
+  - Cloudflare Worker / reverse proxy:
+    If your storefront domain already runs through a supported proxy,
+    serve this file at /llms.txt with HTTP 200 and
+    Content-Type: text/plain; charset=utf-8.
+  - Shopify URL redirect (only if the original path returns 404):
+    Upload the cleaned file as llms.txt in Content > Files and redirect
+    /llms.txt to the uploaded file URL under Content > Menus > URL redirects.
+    Shopify redirects do not override a path that already serves content.
+  - Shopify app proxy:
+    An app can serve generated content at a path such as /apps/llms.
+    An app proxy does not by itself serve the root /llms.txt path.
+
+  Docs: https://shopify.dev/docs/storefronts/themes/architecture/templates/llms-txt-liquid
+  Guide: https://geo.wedia.cc/shopify-llms-txt-ai-crawler-guide
+-->
+# [Store Name]
+
+> [One-sentence summary of what your store sells, who it is for, and where you ship.]
+
+## Key Categories
+- [Collection Name](https://your-store.com/collections/example): [Short factual description]
+
+## Store Policies & Shipping
+- Shipping: [Regions, transit times, free shipping threshold]
+- Returns: [Return window in days, condition requirements, refund method]
+- Support: [Contact URL or support email]
+
+## Machine-Readable Endpoints
+- Sitemap: https://your-store.com/sitemap.xml
+- Product Catalog JSON: https://your-store.com/products.json
